@@ -1,0 +1,14 @@
+
+const ContactPage = () => {
+  return (
+   <>
+   
+    <h2 className="text-3xl font-bold text-white mb-8 text-center">
+        Hello Contact Me
+      
+    </h2>
+   </>
+  )
+}
+
+export default ContactPage
