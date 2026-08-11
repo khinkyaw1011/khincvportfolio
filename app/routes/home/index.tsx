@@ -1,7 +1,7 @@
 import type { Route } from './+types/index'; 
 import FeatureProjects from '~/components/FeatureProjects';
 import type { Project } from '~/type';
-
+import Aboutpreview from '~/components/Aboutpreview';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -20,6 +20,7 @@ const Homepage=({loaderData}:Route.ComponentProps)=>{
   return(
     <>
     <FeatureProjects projects={projects} count={2}/>
+    <Aboutpreview/>
     </>
   )
 }

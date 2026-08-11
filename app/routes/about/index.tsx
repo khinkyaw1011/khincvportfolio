@@ -2,12 +2,58 @@
 const AboutPage = () => {
   return (
     <>
-   <>
-     <h2 className="text-3xl font-bold text-white mb-2">
-        Hey,I'm Bread
-    </h2>
-   </>
+    <div className="max-w-5xl mx-auto px-6 py-16 bg-gray-900 ">
+      {/*Intro*/ }
+      <div className="flex flex-col md:flex-row  md:items-center gap-10 mb-12 ">
 
+        <div className="w-100">
+             <img src="/images/khin.jpg" alt="profile" className="h-50 w-50 rounded-full object-cover border-4 border-blue shadow-md" />
+        </div>
+       
+       <div className="">
+        <h2 className="text-3xl font-bold text-white mb-2">
+        Hey,I'm Khin
+        </h2>
+       <p className="text-gray-300 text-lg">
+      I'm passionate web deveoper and content creator who loves building friendly digital experience and helping others grow into confident, modern developers.
+       </p>
+       </div>
+        </div>
+        
+      {/* Bio Section */}
+      <div className='mb-12'>
+        <h2 className='text-2xl font-semibold text-white mb-4'>My Mission</h2>
+        <p className='text-gray-300 leading-relaxed'>
+          After turning my life around, I made it my mission to share what I’ve
+          learned with others — not just about code, but about building a life
+          you’re proud of. Through tutorials, courses, and real-world projects,
+          I aim to make development accessible, friendly, and something you look
+          forward to each day.
+        </p>
+      </div>
+
+
+        <h2 className='text-2xl font-semibold text-white mb-4 mt-3'>🚀 Tech I Use</h2>
+      <ul className='flex flex-wrap gap-4 text-sm text-gray-300'>
+        {[
+          'React',
+          'Next.js',
+          'Vue',
+          'Tailwind CSS',
+          'Node.js',
+          'Laravel',
+          'Prisma',
+          'MongoDB',
+          'PostgreSQL',
+          'Appwrite',
+          'Docker',
+        ].map((tech) => (
+          <li key={tech} className='bg-gray-700 px-3 py-1 rounded-md'>
+            {tech}
+          </li>
+        ))}
+      </ul>     
+      </div> 
     </>
   )
 }

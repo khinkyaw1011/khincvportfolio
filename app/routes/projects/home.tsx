@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Route } from './+types/$id'
+import type { Route } from './+types/home'
 import type { Project } from '~/type'
 import { FaArrowLeft,FaArrowRight } from 'react-icons/fa';
 import { Link } from 'react-router';
