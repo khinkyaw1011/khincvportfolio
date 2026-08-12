@@ -6,7 +6,7 @@ layout('./routes/layouts/main.tsx',[
 route('about','./routes/about/index.tsx'),
 route('contact','./routes/contact/index.tsx'),
 route('projects','./routes/projects/index.tsx'),
-route('projects/:id','./routes/projects/home.tsx'),
+route('projects/:id','./routes/projects/detail.tsx'),
 route('blog','./routes/blog/index.tsx'),
 route('blog/:slug','./routes/blog/details.tsx'),
 

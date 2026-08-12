@@ -13,12 +13,14 @@ export function meta({}: Route.MetaArgs) {
 export async function loader({request}:Route.LoaderArgs) :Promise<{projects:Project[]}>{
 const res=await fetch(`${import.meta.env.VITE_API_URL}/projects?populate=*`);
 const json=await res.json();
-const projects=json.data.map((item)=>({
-  id:item.id,
+const projects=json.data.map((item:any)=>({
+  id:item.documentId,
   documentId:item.documentId,
   title:item.title,
   description:item.description,
-  image:item.image?.url ? `${import.meta.env.VITE_STRAPI_URL}${item.image.url}`:'/images/no-image.png',
+  image: item.images
+      ? `${import.meta.env.VITE_STRAPI_URL}${item.images.formats?.large?.url ?? item.images.url}`
+      : '/images/no-image.png',
   url:item.url,
   date:item.date,
   category:item.category,

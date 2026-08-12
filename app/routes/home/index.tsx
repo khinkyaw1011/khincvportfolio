@@ -14,7 +14,7 @@ export function meta({}: Route.MetaArgs) {
 export async function loader({request}:Route.LoaderArgs): Promise<{projects:Project[];posts:PostMeta[]}> {
   const url=new URL(request.url);
   const [projectRes,postRes]=await Promise.all([
-    fetch(`${import.meta.env.VITE_API_URL}/projects`),
+    fetch(`${import.meta.env.VITE_API_URL}/projects?populate=*`),
     fetch(new URL('/posts-meta.json',url))
   ]);
   if(!projectRes.ok || !postRes.ok){
@@ -25,9 +25,20 @@ export async function loader({request}:Route.LoaderArgs): Promise<{projects:Proj
     projectRes.json(),
     postRes.json()
   ]);
+  const mappedProjects: Project[] = projects.data.map((item: any) => ({
+    id: item.documentId,
+    title: item.title,
+    description: item.description,
+    image: item.images
+      ? `${import.meta.env.VITE_STRAPI_URL}${item.images.formats?.large?.url ?? item.images.url}`
+      : '/images/no-image.png',
+    url: item.url,
+    date: item.date,
+    category: item.category,
+    featured: item.feature
+  }));
 
-
-  return {projects,posts}
+  return {projects: mappedProjects,posts}
 }
 const Homepage=({loaderData}:Route.ComponentProps)=>{
   const {projects,posts}=loaderData;

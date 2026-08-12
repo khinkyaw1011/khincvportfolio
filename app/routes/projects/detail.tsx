@@ -1,12 +1,44 @@
 import React from 'react'
-import type { Route } from './+types/home'
+import type { Route } from './+types/detail'
 import type { Project } from '~/type'
 import { FaArrowLeft,FaArrowRight } from 'react-icons/fa';
 import { Link } from 'react-router';
 export async function clientLoader({request,params}:Route.ClientLoaderArgs):Promise<Project> {
-  const res=await fetch(`${import.meta.env.VITE_API_URL}/projects/${params.id}`);
-  if(!res.ok) throw new Response('Project not found',{status:400});
-  const project: Project=await res.json();
+  const res=await fetch(`${import.meta.env.VITE_API_URL}/projects/${params.id}?populate=*`);
+  if(!res.ok){
+    const listRes=await fetch(`${import.meta.env.VITE_API_URL}/projects?populate=*&filters[id][$eq]=${params.id}`);
+    if(!listRes.ok) throw new Response('Project not found',{status:400});
+    const listJson=await listRes.json();
+    if(!listJson.data?.length) throw new Response('Project not found',{status:400});
+    const item=listJson.data[0];
+    const project: Project={
+      id:item.documentId,
+      title:item.title,
+      description:item.description,
+      image: item.images
+        ? `${import.meta.env.VITE_STRAPI_URL}${item.images.formats?.large?.url ?? item.images.url}`
+        : '/images/no-image.png',
+      url:item.url,
+      date:item.date,
+      category:item.category,
+      featured:item.feature
+    };
+    return project;
+  }
+  const json=await res.json();
+  const item=json.data;
+  const project: Project={
+    id:item.documentId,
+    title:item.title,
+    description:item.description,
+    image: item.images
+      ? `${import.meta.env.VITE_STRAPI_URL}${item.images.formats?.large?.url ?? item.images.url}`
+      : '/images/no-image.png',
+    url:item.url,
+    date:item.date,
+    category:item.category,
+    featured:item.feature
+  };
   return project;
 }
 export function HydrateFallback(){
