@@ -1,6 +1,6 @@
-import type { PostMeta } from "~/type"
+import type { Post } from "~/type"
 import { Link } from "react-router"
-const PostCard = ({post}:{post:PostMeta}) => {
+const PostCard = ({post}:{post:Post}) => {
   return (
      <article
             
@@ -12,6 +12,11 @@ const PostCard = ({post}:{post:PostMeta}) => {
             <p className="text-sm text-gray-400 mb-2">
               {new Date(post.date).toDateString()}
             </p>
+            {
+              post.image &&(
+                <img src={post.image} alt={post.title} className="w-full h-48 object-cover rounded mb-4"></img>
+              )
+            }
              <p className="text-sm text-gray-400 mb-2">
               {post.excerpt}
             </p>
