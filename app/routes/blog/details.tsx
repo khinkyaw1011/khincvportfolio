@@ -20,7 +20,7 @@ if(!json.data.length) throw new Response('Not Found',{status:404})
         date:item.date,
         body:item.body,
         image: item.image
-        ? `${import.meta.env.VITE_STRAPI_URL}${item.image.formats?.large?.url ?? item.image.url}`
+        ? `${item.image.formats?.large?.url ?? item.image.url}`
         : '/images/no-image.png',
     }
     return {posts};

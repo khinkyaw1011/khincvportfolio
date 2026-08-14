@@ -1,47 +1,45 @@
 import { Form } from "react-router";
 import type { Route } from "./+types";
 
-export async function action({ request }: Route.ActionArgs) {
-  const formData = await request.formData();
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const subject = formData.get("subject") as string;
-  const message = formData.get("message") as string;
-  const error:Record<string,string>={}
-  if(!name) error.name='Name is required';
-  if(!email){
-    error.email='Email is required';
+// export async function action({ request }: Route.ActionArgs) {
+//   const formData = await request.formData();
+//   const name = formData.get("name") as string;
+//   const email = formData.get("email") as string;
+//   const subject = formData.get("subject") as string;
+//   const message = formData.get("message") as string;
+//   const error:Record<string,string>={}
+//   if(!name) error.name='Name is required';
+//   if(!email){
+//     error.email='Email is required';
 
-  }else if( /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    error.email='Invalid email format';
-  }
-  if(!subject) error.subject='Subject is required';
-  if(!message) error.message='Message is required';
-  if(Object.keys(error).length>0){
-    return {error}
-  }
-  const data={
-    name,
-    email,
-    subject,
-    message,
-  };
-  return {message:'Form submitted successfully',data}
-}
+//   }else if( /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+//     error.email='Invalid email format';
+//   }
+//   if(!subject) error.subject='Subject is required';
+//   if(!message) error.message='Message is required';
+//   if(Object.keys(error).length>0){
+//     return {error}
+//   }
+//   const data={
+//     name,
+//     email,
+//     subject,
+//     message,
+//   };
+//   return {message:'Form submitted successfully',data}
+// }
 
 
 const ContactPage = ({actionData}:Route.ComponentProps) => {
-   const errors=actionData?.error || {};
+   
   return (
     <>
       <div className="max-w-3xl mx-auto mt-12 px-6 py-8 bg-gray-900">
         <h2 className="text-3xl font-bold text-white mb-8 text-center">
           Hello! Contact Me
         </h2>
-       { actionData?.message?(
-        <p className="mb-6 p-4 bg-green-700 text-green-100 text-center rounded-lg border border-green-500 shadow-md">{actionData.message}</p>
-       ):null}
-        <Form method="post" action="" className="space-y-6">
+     
+        <form  method="post" action="https://formspree.io/f/xkjwzrno" className="space-y-6">
           <div>
             <label
               htmlFor="name"
@@ -55,9 +53,7 @@ const ContactPage = ({actionData}:Route.ComponentProps) => {
               name="name"
               className="w-full mt-1 px-4 py-2 border border-gray-700 rounded-lg bg-gray-800 text-gray-100"
             />
-         {errors.name && (<p className="text-red-500 text-sm mt-1">
-          {errors.name}
-         </p>)}
+        
           </div>
           <div>
             <label
@@ -72,9 +68,7 @@ const ContactPage = ({actionData}:Route.ComponentProps) => {
               name="email"
               className="w-full mt-1 px-4 py-2 border border-gray-700 rounded-lg bg-gray-800 text-gray-100"
             />
-             {errors.email && (<p className="text-red-500 text-sm mt-1">
-          {errors.email}
-         </p>)}
+             
           </div>
           <div>
             <label
@@ -89,9 +83,7 @@ const ContactPage = ({actionData}:Route.ComponentProps) => {
               name="subject"
               className="w-full mt-1 px-4 py-2 border border-gray-700 rounded-lg bg-gray-800 text-gray-100"
             />
-             {errors.subject && (<p className="text-red-500 text-sm mt-1">
-          {errors.subject}
-         </p>)}
+            
           </div>
           <div>
             <label
@@ -105,14 +97,12 @@ const ContactPage = ({actionData}:Route.ComponentProps) => {
               name="message"
               className="w-full mt-1 px-4 py-2 border border-gray-700 rounded-lg bg-gray-800 text-gray-100"
             />
-             {errors.message && (<p className="text-red-500 text-sm mt-1">
-          {errors.message}
-         </p>)}
+           
           </div>
           <button className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 cursor-pointer">
             Send Message
           </button>
-        </Form>
+        </form>
       </div>
     </>
   );

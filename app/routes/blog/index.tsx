@@ -22,7 +22,7 @@ export async function loader({
         date:item.date,
         body:item.body,
         image: item.image
-        ? `${import.meta.env.VITE_STRAPI_URL}${item.image.formats?.large?.url ?? item.image.url}`
+        ? `${item.image.formats?.large?.url ?? item.image.url}`
         : '/images/no-image.png',
     }
   ))

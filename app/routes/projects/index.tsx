@@ -19,7 +19,7 @@ const projects=json.data.map((item:any)=>({
   title:item.title,
   description:item.description,
   image: item.images
-      ? `${import.meta.env.VITE_STRAPI_URL}${item.images.formats?.large?.url ?? item.images.url}`
+      ? `${item.images.formats?.large?.url ?? item.images.url}`
       : '/images/no-image.png',
   url:item.url,
   date:item.date,

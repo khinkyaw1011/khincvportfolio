@@ -28,7 +28,7 @@ export async function loader({request}:Route.LoaderArgs): Promise<{projects:Proj
     title: item.title,
     description: item.description,
     image: item.images
-      ? `${import.meta.env.VITE_STRAPI_URL}${item.images.formats?.large?.url ?? item.images.url}`
+      ? `${item.images.formats?.large?.url ?? item.images.url}`
       : '/images/no-image.png',
     url: item.url,
     date: item.date,
@@ -42,7 +42,7 @@ export async function loader({request}:Route.LoaderArgs): Promise<{projects:Proj
     excerpt:item.excerpt,
     body:item.body,
     image: item.image
-      ? `${import.meta.env.VITE_STRAPI_URL}${item.image.formats?.large?.url ?? item.images.url}`
+      ? `${item.image.formats?.large?.url ?? item.images.url}`
       : '/images/no-image.png',  
     date: item.date,
   }));
