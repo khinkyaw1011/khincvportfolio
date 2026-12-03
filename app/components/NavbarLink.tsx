@@ -13,20 +13,22 @@ const links: { to: string; key: TranslationKey }[] = [
 
 const LanguageSwitch = () => {
     const { lang, setLang } = useLang();
+    // Plain text switch: 日本語 / English. The current language is blue and bold.
     const btn = (value: Lang, label: string) => (
         <button
             type='button'
             onClick={() => setLang(value)}
             aria-pressed={lang === value}
-            className={`px-2 py-1 rounded cursor-pointer transition ${lang === value ? 'bg-blue-600 text-white' : 'text-gray-600 hover:text-blue-600'}`}
+            className={`cursor-pointer transition-colors ${lang === value ? 'text-blue-600 font-semibold' : 'text-gray-500 hover:text-blue-600'}`}
         >
             {label}
         </button>
     );
     return (
-        <div className='flex items-center gap-1 text-sm border border-gray-300 rounded-md p-0.5'>
-            {btn('en', 'EN')}
+        <div className='flex items-center gap-1.5 text-sm'>
             {btn('ja', '日本語')}
+            <span className='text-gray-300' aria-hidden='true'>/</span>
+            {btn('en', 'English')}
         </div>
     );
 };

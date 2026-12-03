@@ -58,6 +58,10 @@ const translations = {
     "projects.back": "Back to projects",
     "projects.view": "View Project ➜",
     "projects.present": "Present",
+    "projects.github": "GitHub / Source Code",
+    "projects.techStack": "Tech Stack",
+    "projects.features": "Key Features",
+    "projects.highlights": "Technical Highlights & What I Learned",
 
 
     "contact.title": "Hello! Contact Me",
@@ -146,6 +150,10 @@ const translations = {
     "projects.back": "プロジェクト一覧に戻る",
     "projects.view": "プロジェクトを見る ➜",
     "projects.present": "現在",
+    "projects.github": "GitHub・ソースコード",
+    "projects.techStack": "使用技術",
+    "projects.features": "主な機能",
+    "projects.highlights": "工夫した点・学び",
 
 
     "contact.title": "こんにちは！お問い合わせ",

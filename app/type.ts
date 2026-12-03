@@ -1,3 +1,5 @@
+import type { ProjectDetails } from "./projectDetails";
+
 export type Project={
     id:string;
     title:string;
@@ -8,6 +10,9 @@ export type Project={
     endDate?:string|null; // empty = still in progress
     category:string;
     featured:boolean;
+    githubUrl?:string|null;
+    // Extra case-study content (see app/projectDetails.ts)
+    details?:ProjectDetails;
 };
 
 export type StrapiResponse<T>={
