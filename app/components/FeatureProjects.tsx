@@ -1,22 +1,21 @@
-import { section } from 'framer-motion/client'
-import React from 'react'
+import { useLang } from '~/text';
 import type { Project } from '~/type'
 import ProjectCard from './ProjectCard';
+import SectionTitle from './SectionTitle';
 type FeatureProjectsProps={
     projects:Project[],
     count:number
 }
 const FeatureProjects = ({projects, count = 4}:FeatureProjectsProps) => {
+  const { t } = useLang();
 
 if(projects.length===0)return null;
   return (
-    <section>
-        <h2 className='text-2xl font-bold mb-6 text-gray-200'>
-            Feature Projects
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2">
+    <section className="py-12 border-t border-gray-200">
+        <SectionTitle label={t('home.portfolioLabel')} title={t('home.featured')} />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {
-                projects.map((project)=>(
+                projects.slice(0, count).map((project)=>(
                     <ProjectCard key={project.id} project={project}/>
                 ))
             }

@@ -1,28 +1,23 @@
 import type { Route } from './+types/index'; 
 import FeatureProjects from '~/components/FeatureProjects';
-import type { Project, StrapiPost, StrapiProject, StrapiResponse } from '~/type';
+import type { Project, StrapiProject, StrapiResponse } from '~/type';
 import AboutPreview from '~/components/AboutPreview';
-import type { Post } from '~/type';
-import LatestPost from '~/components/LatestPost';
+import SkillCards from '~/components/SkillCards';
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "The Fridedly Dev | Welcome" },
+    { title: "Portfolio of Khin | Welcome" },
     { name: "description", content: "Custom website development!" },
   ];
 
 }
-export async function loader({request}:Route.LoaderArgs): Promise<{projects:Project[];post:Post[]}> {
+export async function loader({request}:Route.LoaderArgs): Promise<{projects:Project[]}> {
   const url=new URL(request.url);
-  const [projectRes,postRes]=await Promise.all([
-    fetch(`${import.meta.env.VITE_API_URL}/projects?filters[feature][$eq]=true&populate=*`),
-    fetch(`${import.meta.env.VITE_API_URL}/posts?sort[0]=date:desc&populate=*`)
-  ]);
-  if(!projectRes.ok || !postRes.ok){
-    throw new Error('Failed to fetch projects or posts');
+  const projectRes=await fetch(`${import.meta.env.VITE_API_URL}/projects?populate=*`);
+  if(!projectRes.ok){
+    throw new Error('Failed to fetch projects');
 
   }
  const projectJson:StrapiResponse<StrapiProject>=await projectRes.json();
- const postJson:StrapiResponse<StrapiPost>=await postRes.json();
   const projects = projectJson.data.map((item: any) => ({
     id: item.id,
     title: item.title,
@@ -31,31 +26,26 @@ export async function loader({request}:Route.LoaderArgs): Promise<{projects:Proj
       ? `${item.images.formats?.large?.url ?? item.images.url}`
       : '/images/no-image.png',
     url: item.url,
-    date: item.date,
+    startDate: item.startdate ?? null,
+    endDate: item.enddate ?? null,
     category: item.category,
     featured: item.feature
-  }));
-   const post = postJson.data.map((item: any) => ({
-    id: item.id,
-    title: item.title,
-    slug:item.slug,
-    excerpt:item.excerpt,
-    body:item.body,
-    image: item.image
-      ? `${item.image.formats?.large?.url ?? item.images.url}`
-      : '/images/no-image.png',  
-    date: item.date,
-  }));
+  }))
+  // Featured projects first, then the newest (by start date), so the home page always has 3 cards
+  .sort((a, b) =>
+    Number(!!b.featured) - Number(!!a.featured) ||
+    (b.startDate ?? "").localeCompare(a.startDate ?? "")
+  );
 
-  return {projects, post}
+  return {projects}
 }
 const Homepage=({loaderData}:Route.ComponentProps)=>{
-  const {projects,post}=loaderData;
+  const {projects}=loaderData;
   return(
     <>
-    <FeatureProjects projects={projects} count={2}/>
+    <FeatureProjects projects={projects} count={3}/>
     <AboutPreview/>
-    <LatestPost posts={post} />
+    <SkillCards />
     </>
   )
 }

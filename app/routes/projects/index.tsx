@@ -1,3 +1,4 @@
+import { useLang } from '~/text';
 import ProjectCard from "~/components/ProjectCard";
 import type { Route } from "./+types/index"
 import type { Project, StrapiProject, StrapiResponse } from "~/type";
@@ -6,7 +7,7 @@ import Pagination from "~/components/Pagination";
 import { AnimatePresence,motion } from "framer-motion";
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "The Fridedly Dev | Projects" },
+    { title: "Portfolio of Khin | Projects" },
     { name: "description", content: "My website project portfolio!" },
   ];
 }
@@ -22,10 +23,13 @@ const projects=json.data.map((item:any)=>({
       ? `${item.images.formats?.large?.url ?? item.images.url}`
       : '/images/no-image.png',
   url:item.url,
-  date:item.date,
+  startDate:item.startdate ?? null,
+  endDate:item.enddate ?? null,
   category:item.category,
   featured:item.featured
 }))
+// Newest first, by start date
+.sort((a:Project,b:Project)=>(b.startDate ?? "").localeCompare(a.startDate ?? ""))
 return {projects};
 
 }
@@ -35,8 +39,11 @@ const [selectedCategory,setSeletedCategory]=useState('All');
 const [currentPage,setCurrentPage]=useState(1);
 const {projects}=loaderData as {projects:Project[]};
 const projectsPerPage=10;
+const { t } = useLang();
 //Get unique categories
-const categories=['All' ,...new Set(projects.map((project)=>project.category))];
+// Categories not shown as filter buttons
+const hiddenCategories=['Mobile'];
+const categories=['All' ,...new Set(projects.map((project)=>project.category).filter((category)=>!hiddenCategories.includes(category)))];
 console.log(categories);
 //filter project based on the category
 const filteredProjects=selectedCategory === 'All' ? projects : projects.filter((project)=>project.category === selectedCategory)
@@ -53,8 +60,8 @@ const currentProjects=filteredProjects.slice(indexOfFirst,indexOfLast);
 
   return (
     <>
-      <h2 className="text-3xl text-white font-bold mb-8">
-        Projects
+      <h2 className="text-3xl text-gray-900 font-bold mb-8">
+        {t('projects.title')}
       </h2>
       <div className="flex flex-wrap gap-2 mb-8 ">
         {
@@ -63,9 +70,9 @@ const currentProjects=filteredProjects.slice(indexOfFirst,indexOfLast);
               setSeletedCategory(category),
               setCurrentPage(1)
             }}
-            className={`px-3 py-1 rounded text-sm cursor-pointer ${selectedCategory=== category ? 'bg-blue-600 text-white':'bg-gray-700 '}text-gray-200`}
+            className={`px-3 py-1 rounded text-sm cursor-pointer ${selectedCategory=== category ? 'bg-blue-600 text-white':'bg-gray-200 text-gray-800'}`}
             >
-              {category}
+              {category === 'All' ? t('projects.all') : category}
             </button>
           ))
         }

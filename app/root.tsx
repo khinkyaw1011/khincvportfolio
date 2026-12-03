@@ -10,6 +10,8 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 import Navbar from "./components/NavbarLink";
+import Footer from "./components/Footer";
+import { LanguageProvider } from "./text";
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -24,7 +26,7 @@ export const links: Route.LinksFunction = () => [
 ];
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "The Fridedly Dev" },
+    { title: "Portfolio of Khin" },
     { name: "description", content: "Custom website development!" },
   ];
 }
@@ -37,12 +39,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
-        <Navbar/>
-        <main>
-            {children}
-        </main>
-      
+      <body className="min-h-screen flex flex-col">
+        <LanguageProvider>
+          <Navbar/>
+          <main className="flex-1">
+              {children}
+          </main>
+          <Footer/>
+        </LanguageProvider>
+
         <ScrollRestoration />
         <Scripts />
       </body>

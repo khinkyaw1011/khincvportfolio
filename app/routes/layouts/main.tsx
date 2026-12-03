@@ -2,7 +2,7 @@ import { Outlet } from "react-router"
 import type { Route } from "../home/+types";
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "The Fridedly Dev | Welcome" },
+    { title: "Portfolio of Khin | Welcome" },
     { name: "description", content: "Custom website development!" },
   ];
 }
