@@ -40,7 +40,8 @@ const toProject = (item: any): Project => {
   };
 };
 
-export async function clientLoader({ params }: Route.ClientLoaderArgs): Promise<Project> {
+// Load on the server (like the projects list), so the page arrives with the project already in it
+export async function loader({ params }: Route.LoaderArgs): Promise<Project> {
   // Project links use the documentId; older links may use the numeric id
   const res = await fetch(`${API_URL}/projects/${params.id}?populate=*`);
   if (res.ok) {
@@ -52,11 +53,6 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs): Promise<
   const listJson = await listRes.json();
   if (!listJson.data?.length) throw new Response('Project not found', { status: 404 });
   return toProject(listJson.data[0]);
-}
-
-export function HydrateFallback() {
-  const { t } = useLang();
-  return <div>{t('common.loading')}</div>
 }
 
 const sectionTitle = 'text-2xl font-semibold text-gray-900 mb-5';

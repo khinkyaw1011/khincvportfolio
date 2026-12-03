@@ -328,4 +328,88 @@ export const projectDetails: Record<string, ProjectDetails> = {
     },
     githubUrl: "https://github.com/khinkyaw1011/portfolio",
   },
+
+  // ProStore
+  g8zuktdl2vdtutsfdrq882l4: {
+    overviewEn:
+      "A full-stack clothing e-commerce store with product search, a shopping cart, a complete checkout flow with PayPal and Stripe payments, order tracking, and an admin dashboard for managing products, orders, and users.",
+    overviewJa:
+      "商品検索、ショッピングカート、PayPal・Stripe 決済に対応した購入フロー、注文履歴、そして商品・注文・ユーザーを管理できる管理者ダッシュボードを備えた、フルスタックのアパレル EC サイトです。",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Prisma",
+      "PostgreSQL",
+      "NextAuth.js",
+      "Stripe",
+      "PayPal",
+      "UploadThing",
+      "Resend",
+      "Zod",
+      "Recharts",
+      "Jest",
+    ],
+    features: {
+      en: [
+        {
+          title: "Product Catalog & Search",
+          text: "Browse products, open detail pages by slug, and search and filter the catalog to find items quickly.",
+        },
+        {
+          title: "Cart & Step-by-Step Checkout",
+          text: "Add items to the cart, then move through shipping address, payment method, and order review before placing the order.",
+        },
+        {
+          title: "PayPal & Stripe Payments",
+          text: "Pay with PayPal or a card through Stripe. A Stripe webhook confirms each payment and marks the order as paid.",
+        },
+        {
+          title: "Admin Dashboard",
+          text: "Admins see a sales overview with charts, create and edit products with image uploads, and manage orders and users.",
+        },
+        {
+          title: "User Accounts & Order History",
+          text: "Sign up and sign in, update the profile, and check past orders and their status at any time.",
+        },
+        {
+          title: "Order Emails",
+          text: "Customers receive an email receipt after a successful purchase, built with React Email and sent through Resend.",
+        },
+      ],
+      ja: [
+        {
+          title: "商品一覧・検索",
+          text: "商品一覧や商品詳細ページを閲覧でき、検索・絞り込みで目的の商品をすばやく見つけられます。",
+        },
+        {
+          title: "カートとステップ形式の購入手続き",
+          text: "カートに商品を追加し、配送先住所、支払い方法、注文内容の確認を順番に進めて注文を確定できます。",
+        },
+        {
+          title: "PayPal・Stripe 決済",
+          text: "PayPal または Stripe によるカード決済に対応。Stripe の Webhook で支払いを確認し、注文を支払い済みに更新します。",
+        },
+        {
+          title: "管理者ダッシュボード",
+          text: "売上の概要をグラフで確認でき、画像アップロード付きの商品登録・編集、注文やユーザーの管理ができます。",
+        },
+        {
+          title: "ユーザーアカウント・注文履歴",
+          text: "会員登録・ログイン、プロフィールの編集、過去の注文とそのステータスの確認ができます。",
+        },
+        {
+          title: "注文確認メール",
+          text: "購入完了後、React Email で作成したレシートメールを Resend 経由でお客様に送信します。",
+        },
+      ],
+    },
+    highlights: {
+      en: "The hardest part was making payments reliable. Instead of trusting the browser after checkout, the order is marked as paid only when PayPal confirms the capture or Stripe's webhook reports a successful payment. Checkout forms are validated with Zod and React Hook Form, routes are protected by role with NextAuth.js so only admins can open the dashboard, and the data layer is built with Prisma on PostgreSQL. This project taught me how a real online store fits together, from cart to payment to the admin side.",
+      ja: "最も苦労したのは決済の信頼性です。購入後にブラウザの情報をそのまま信用するのではなく、PayPal の決済確定や Stripe の Webhook で支払い成功を確認できた場合にのみ、注文を支払い済みにしています。購入フォームは Zod と React Hook Form で検証し、NextAuth.js のロール管理で管理者だけがダッシュボードにアクセスできるようにしました。データ層は Prisma と PostgreSQL で構築しています。このプロジェクトを通じて、カートから決済、管理画面まで、実際の EC サイトがどのように成り立っているかを学びました。",
+    },
+    githubUrl: "https://github.com/khinkyaw1011/prostore-Market",
+  },
 };
